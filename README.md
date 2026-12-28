@@ -32,7 +32,7 @@ S3 backend in `eu-central-1` with native locking (`use_lockfile = true`), so the
 
 ## Prerequisites
 
-- Terraform (version pinned in `.terraform-version`)
+- Terraform, latest release (CI installs the latest on every run; keep the local one up to date)
 - AWS credentials for `eu-central-1` (for local runs, `aws login`)
 - A scoped Cloudflare API token, passed as `CLOUDFLARE_API_TOKEN`
 - `pre-commit` (formatting, trailing whitespace, gitleaks)

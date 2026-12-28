@@ -8,6 +8,12 @@ resource "aws_sesv2_configuration_set" "contact" {
   sending_options {
     sending_enabled = true
   }
+
+  # AWS returns max_delivery_seconds = 0 when nothing is set, and the provider plans to remove it
+  # on every run. Drop this once hashicorp/terraform-provider-aws#51115 is fixed.
+  lifecycle {
+    ignore_changes = [delivery_options]
+  }
 }
 
 resource "aws_sesv2_email_identity" "domain" {
