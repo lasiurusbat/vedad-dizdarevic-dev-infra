@@ -85,7 +85,7 @@ Small PRs, one task each. `main` is protected and always applyable.
 
 ## Gotchas
 
-- **Cloudflare TXT content** is returned wrapped in quotes, so TXT `content` in `cloudflare_dns_record` is written with escaped quotes. Otherwise every plan shows a permanent diff.
+- **Cloudflare TXT content:** the dashboard saves it in quotes, while the API keeps it as sent. TXT `content` in `cloudflare_dns_record` is written with escaped quotes, so records made in the dashboard show no diff after an import (tested with provider 5.30.0).
 - **Lambda reserved concurrency** is `-1` (not reserved): AWS rejects any reservation on this account because it must keep 10 unreserved.
 - **Cloudflare Web Analytics** is not managed here: the API returned 403 for the Terraform token. Revisit in Phase 10.
 - **Shared AWS account:** account `769814228024` also hosts sorted.onl. Everything here is prefixed `vdd-` (bootstrap roles are `gh-*`), and the apply role is scoped to that prefix.
